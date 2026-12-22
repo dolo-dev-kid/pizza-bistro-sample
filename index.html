@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizza Bistro — Sample App by Dolo45 IT Services</title>
+<meta name="description" content="Sample concept ordering app for Pizza Bistro, West Mifflin PA — menu, daily specials, cart and demo checkout.">
+<meta property="og:title" content="Pizza Bistro — Sample App"><meta property="og:description" content="Menu, daily specials and demo ordering. Sample concept by Dolo45 IT Services — free IT management first year.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff8ec;color:#2b1608}
+header{background:linear-gradient(135deg,#8f1d1d,#c0392b 55%,#e67e22);color:#fff;padding:28px 18px;text-align:center}
+h1{margin:0;font-size:clamp(34px,8vw,58px);letter-spacing:1px}.tag{opacity:.95;margin-top:6px;font-weight:600}
+.sample{background:#2b1608;color:#ffd166;text-align:center;padding:10px 14px;font-weight:800}
+.wrap{max-width:1080px;margin:auto;padding:16px}h2{color:#8f1d1d;margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0d9b5;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.emoji{font-size:38px}.price{font-size:22px;font-weight:900;color:#c0392b}.note{color:#7a5a3a;line-height:1.5;font-size:14px}
+button{background:#c0392b;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;width:100%}
+button.alt{background:#2b1608}.specials{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.special{background:#fff;border-left:6px solid #e67e22;border-radius:12px;padding:12px}.special b{color:#8f1d1d}
+#cartBar{position:sticky;bottom:0;background:#2b1608;color:#fff;padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#cartBar button{width:auto;background:#ffd166;color:#2b1608}
+dialog{border:0;border-radius:18px;max-width:520px;width:94%;padding:22px}dialog::backdrop{background:rgba(0,0,0,.65)}
+.pay{display:grid;gap:9px;margin:14px 0}.pay label{border:1px solid #e5c99a;border-radius:12px;padding:12px;font-weight:700;background:#fff8ec}
+input,select{width:100%;padding:11px;border:1px solid #e5c99a;border-radius:10px;margin:5px 0 12px}
+footer{text-align:center;padding:28px 16px;color:#7a5a3a}footer a{color:#8f1d1d;font-weight:800}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #e5c99a}
+</style></head><body>
+<div class="sample">🍕 SAMPLE CONCEPT by Dolo45 IT Services — Free IT management first year</div>
+<header><h1>PIZZA BISTRO</h1><div class="tag">1625 Pennsylvania Ave • West Mifflin, PA • (412) 896-6754</div>
+<div class="tag">Dine In • Pick Up • Delivery — Fresh dough & sauce made from scratch</div></header>
+<div class="wrap">
+<h2>📅 Daily Specials</h2><div class="specials" id="specials"></div>
+<h2>⭐ Everyday Specials</h2><div class="grid" id="deals"></div>
+<h2>🍕 Menu Favorites</h2><div class="grid" id="menu"></div>
+<section class="card" style="margin-top:26px"><h2 style="margin-top:0">🚀 What the live version adds</h2>
+<p class="note">Your own Google Play app + home-screen ordering, push notifications for daily specials & Steelers game days, loyalty rewards, QR codes on pizza boxes, Facebook/Instagram management, flyers/reels, and POS/IT support — all managed by Dolo45 IT Services. <b>IT management free for the first year</b>, then low-cost monthly.</p></section>
+</div>
+<div id="cartBar"><span id="cartInfo">🛒 Cart: 0 items • $0.00</span><button onclick="openCheckout()">Checkout →</button></div>
+<dialog id="dlg"><h2 style="margin-top:0">Checkout <span style="font-size:13px;background:#ffd166;padding:4px 8px;border-radius:99px">DEMO</span></h2>
+<div id="lines"></div><p><b>Total: <span id="total">$0.00</span></b></p>
+<label>Pickup or delivery?<select id="mode"><option>Pickup</option><option>Delivery</option></select></label>
+<label>Name<input id="cust" placeholder="Your name (demo only)"></label>
+<div class="pay">
+<label><input type="radio" name="pay" checked style="width:auto"> Chime</label>
+<label><input type="radio" name="pay" style="width:auto"> Venmo</label>
+<label><input type="radio" name="pay" style="width:auto"> OnePay</label>
+<label><input type="radio" name="pay" style="width:auto"> PayPal</label>
+<label><input type="radio" name="pay" style="width:auto"> Apple Pay / Card at counter</label>
+</div>
+<p class="note">Demo checkout — no real payment is processed and no card details are collected. In the live version, payment connects to Chime / Venmo / OnePay / PayPal, Wesley receives a payment notification, and the order goes straight to Pizza Bistro.</p>
+<button onclick="demoPay()">Place Demo Order</button>
+<p id="msg" style="font-weight:800;color:#8f1d1d"></p>
+<button class="alt" onclick="dlg.close()">Keep Browsing</button></dialog>
+<footer>Sample concept by <a href="https://dolo45-it-services-f6lr.onrender.com">Dolo45 IT Services</a> — Wesley Robinson, Pittsburgh<br>Free IT management first year • Apps • Websites • Social Media • Marketing • POS Support</footer>
+<script>
+const specials=[['Tuesday','2-Liter Tuesday','Free 2-liter soda/tea with $20 order'],['Wednesday','Wing Wednesday','$1 whole wings'],['Thursday','Thirsty Thursday','Free soda/tea with $20 order'],['Friday','Half-Off Friday','Buy one pizza, get second half off'],['Saturday','Saturday Deal','Hoagie / burger specials'],['Sunday','Sunday Dessert','Free dessert on orders $25+']];
+const items=[
+['🍕','2 Large 1-Topping Pizzas',27.99,'Everyday special — two 16" large pizzas'],
+['🍕','Large Cheese Pizza (Pickup)',11.99,'16" pickup special'],
+['🍕','X-Large Cheese Pizza (Pickup)',14.99,'18" pickup special'],
+['🥖','Large Pizza + Whole Italian Hoagie',23.99,'Hoagies on Mancini buns'],
+['🥖','Large Pizza + Whole Steak Hoagie',25.99,'Everyday combo'],
+['🥗','2 Signature Salads',19.99,'Everyday special'],
+['🍝','2 Baked Ziti / Spaghetti Dinners',19.99,'With salad & garlic bread'],
+['🍗','Wing Dings',9.99,'Sample price — confirm in live menu'],
+['🥙','Gyro & Fries',8.99,'Lunch favorite'],
+['🍔','1/2 lb Cheeseburger & Fries',9.99,'Lunch favorite'],
+['🥟','Pierogies',7.99,'Sample price — confirm in live menu'],
+['🍕','Buffalo Chicken Pizza',16.99,'Signature pizza — sample price']];
+let cart=[];
+document.getElementById('specials').innerHTML=specials.map(s=>`<div class="special"><b>${s[0]}</b><br>${s[1]}<div class="note">${s[2]}</div></div>`).join('');
+const card=(it,i)=>`<article class="card"><div class="emoji">${it[0]}</div><h3>${it[1]}</h3><p class="note">${it[3]}</p><p class="price">$${it[2].toFixed(2)}</p><button onclick="add(${i})">Add to Cart</button></article>`;
+document.getElementById('deals').innerHTML=items.slice(0,7).map((it,i)=>card(it,i)).join('');
+document.getElementById('menu').innerHTML=items.slice(7).map((it,i)=>card(it,i+7)).join('');
+function add(i){cart.push(items[i]);render()}
+function render(){const t=cart.reduce((a,b)=>a+b[2],0);document.getElementById('cartInfo').textContent=`🛒 Cart: ${cart.length} item${cart.length==1?'':'s'} • $${t.toFixed(2)}`}
+function openCheckout(){const t=cart.reduce((a,b)=>a+b[2],0);document.getElementById('lines').innerHTML=cart.length?cart.map(it=>`<div class="line"><span>${it[0]} ${it[1]}</span><b>$${it[2].toFixed(2)}</b></div>`).join(''):'<p class="note">Your cart is empty — add a special first!</p>';document.getElementById('total').textContent='$'+t.toFixed(2);document.getElementById('msg').textContent='';dlg.showModal()}
+function demoPay(){document.getElementById('msg').textContent=cart.length?'✅ Demo order received! In the live app, payment would go through your chosen option, Wesley gets the payment notification, and Pizza Bistro starts your order.':'Add something to your cart first 🍕'}
+render();
+</script></body></html>
